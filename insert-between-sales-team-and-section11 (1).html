@@ -1,0 +1,329 @@
+<!-- BEGIN: وظائف الشركة (ضع هذا المقطع بين قسم فريقنا والقسم 11) -->
+<section id="careers-module" aria-label="وظائف الشركة" dir="rtl">
+  <style>
+    /* === Scoped styles: careers-module only === */
+    #careers-module{
+      --cm-primary: rgb(15,22,116);
+      --cm-ink:#0f172a;
+      --cm-muted:#6b7280;
+      --cm-bg:#f5f7ff;
+      --cm-card:#ffffff;
+      --cm-success:#16a34a;
+      --cm-danger:#e11d48;
+      --cm-radius:16px;
+      --cm-shadow: 0 16px 40px rgba(15,22,116,.10);
+      background:
+        radial-gradient(1200px 600px at 100% -10%, rgba(15,22,116,.10), transparent 70%),
+        radial-gradient(900px 400px at -10% 0%, rgba(15,22,116,.10), transparent 70%),
+        var(--cm-bg);
+      color:var(--cm-ink);
+      padding:48px 18px;
+    }
+    #careers-module .cm-wrap{max-width:1100px;margin:auto}
+    #careers-module .cm-head{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+    #careers-module .cm-title{margin:0;font-size:clamp(22px,3.3vw,34px);line-height:1.2;color:var(--cm-primary)}
+    #careers-module .cm-sub{margin:0;color:var(--cm-muted)}
+
+    #careers-module .cm-card{
+      background:linear-gradient(180deg,#fff,#fafbff);
+      border:1px solid #eef2ff;border-radius:var(--cm-radius);
+      box-shadow:var(--cm-shadow);overflow:hidden;
+    }
+    #careers-module .cm-switch{display:flex;gap:8px;align-items:center;padding:10px;background:linear-gradient(180deg,#eef2ff,#e7ecff);border-bottom:1px solid #e5e7eb}
+    #careers-module .cm-pill{
+      border:none;cursor:pointer;padding:10px 14px;border-radius:999px;background:#fff;color:var(--cm-primary);
+      box-shadow:0 3px 10px rgba(15,22,116,.08);font-weight:700;display:flex;align-items:center;gap:8px;
+      transition:transform .2s ease, background .2s ease, color .2s ease;
+    }
+    #careers-module .cm-pill[aria-selected="true"]{background:var(--cm-primary);color:#fff}
+    #careers-module .cm-pill:active{transform:scale(.98)}
+
+    #careers-module .cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px}
+    @media (max-width: 820px){#careers-module .cm-grid{grid-template-columns:1fr}}
+
+    #careers-module .cm-fieldset{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+      background:var(--cm-card);padding:18px;border-radius:14px;border:1px solid #eef2ff;
+    }
+    #careers-module .cm-fieldset.cm-single{grid-template-columns:1fr}
+    #careers-module .cm-field{display:flex;flex-direction:column;gap:8px}
+    #careers-module label{font-weight:700;color:#111827;font-size:14px}
+    #careers-module .cm-hint{color:var(--cm-muted);font-size:12px}
+
+    #careers-module input,#careers-module select,#careers-module textarea{
+      outline:0;border:1px solid #e5e7eb;background:#fff;
+      padding:12px 14px;border-radius:12px;font:inherit;font-size:14px;color:#111827;width:100%;
+      transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    #careers-module textarea{min-height:110px;resize:vertical}
+    #careers-module input:focus,#careers-module select:focus,#careers-module textarea:focus{
+      border-color:#c7d2fe;box-shadow:0 0 0 6px rgba(15,22,116,.10);
+    }
+
+    #careers-module .cm-submit{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:6px;flex-wrap:wrap
+    }
+    #careers-module .cm-btn{
+      border:none;cursor:pointer;padding:12px 18px;border-radius:12px;font-weight:800;
+      display:inline-flex;align-items:center;gap:8px;background:var(--cm-primary);color:#fff;
+      box-shadow:0 10px 20px rgba(15,22,116,.22);
+      transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    #careers-module .cm-btn:active{transform:translateY(1px)}
+    #careers-module .cm-note{font-size:13px;color:var(--cm-muted);display:flex;align-items:center;gap:8px}
+
+    #careers-module .cm-panel{display:none;animation:cmfade .25s ease both}
+    #careers-module .cm-panel.cm-active{display:block}
+    @keyframes cmfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    /* Toast */
+    #careers-module .cm-toast{
+      position:fixed;inset-inline-start:50%;bottom:24px;transform:translateX(-50%);
+      min-width:260px;max-width:92vw;background:#fff;border:1px solid #e5e7eb;border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
+      padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+      opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:9999;
+      direction:rtl;
+    }
+    #careers-module .cm-toast.cm-show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(-4px)}
+    #careers-module .cm-toast .cm-ok{color:var(--cm-success)} 
+    #careers-module .cm-toast .cm-bad{color:var(--cm-danger)}
+
+    /* Tiny inline SVG icons style */
+    #careers-module .cm-icon{width:18px;height:18px;display:inline-block;vertical-align:-2px}
+  </style>
+
+  <div class="cm-wrap">
+    <div class="cm-head">
+      <div>
+        <h2 class="cm-title">وظائف الشركة</h2>
+        <p class="cm-sub">اختَر الوظيفة ثم املأ الحقول المطلوبة (بدون بريد إلكتروني). التصميم متوافق مع جميع الشاشات.</p>
+      </div>
+
+      <div class="cm-switch" role="tablist" aria-label="اختيار نوع الوظيفة">
+        <button class="cm-pill" role="tab" aria-selected="true" aria-controls="cm-sales-rep" id="cm-tab-sales">
+          <!-- user-voice icon -->
+          <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4a2 2 0 0 0 2 2h3l3.5 3V7L8 10H5a2 2 0 0 0-2 2z"></path><path d="M17 8a5 5 0 0 1 0 8"></path></svg>
+          تقديم — مندوب مبيعات
+        </button>
+        <button class="cm-pill" role="tab" aria-selected="false" aria-controls="cm-promoter" id="cm-tab-promoter">
+          <!-- megaphone icon -->
+          <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4l10-2V8L3 10z"></path><path d="M13 8l6-2v12l-6-2"></path><path d="M7 14v3a3 3 0 0 0 6 0v-1"></path></svg>
+          تقديم — مروّجة مبيعات
+        </button>
+      </div>
+    </div>
+
+    <div class="cm-card">
+      <div class="cm-grid">
+
+        <!-- Panel 1 -->
+        <div class="cm-panel cm-active" id="cm-sales-rep" role="tabpanel" aria-labelledby="cm-tab-sales">
+          <form id="cm-form-sales" novalidate>
+            <div class="cm-fieldset">
+              <div class="cm-field">
+                <label for="cm-sr-name">الاسم الكامل</label>
+                <input id="cm-sr-name" name="name" placeholder="مثال: حسين علي كبة" required />
+              </div>
+              <div class="cm-field">
+                <label for="cm-sr-phone">رقم الموبايل</label>
+                <input id="cm-sr-phone" name="phone" inputmode="tel" pattern="[0-9\\s+()-]{8,}" placeholder="07XXXXXXXX" required />
+                <span class="cm-hint">من فضلك أدخل رقمًا صالحًا</span>
+              </div>
+
+              <div class="cm-field">
+                <label for="cm-sr-experience">الخبرة في المبيعات</label>
+                <select id="cm-sr-experience" name="experience" required>
+                  <option value="" selected disabled>اختَر</option>
+                  <option>بدون خبرة</option>
+                  <option>سنة - سنتين</option>
+                  <option>3 - 5 سنوات</option>
+                  <option>أكثر من 5 سنوات</option>
+                </select>
+              </div>
+              <div class="cm-field">
+                <label for="cm-sr-transport">وسيلة النقل</label>
+                <select id="cm-sr-transport" name="transport" required>
+                  <option value="" selected disabled>اختَر</option>
+                  <option>لا يوجد</option>
+                  <option>دراجة نارية</option>
+                  <option>سيارة شخصية</option>
+                  <option>وسائل عامة</option>
+                </select>
+              </div>
+
+              <div class="cm-field">
+                <label for="cm-sr-city">المدينة</label>
+                <input id="cm-sr-city" name="city" placeholder="مثال: بغداد" />
+              </div>
+              <div class="cm-field">
+                <label for="cm-sr-age">العمر (اختياري)</label>
+                <input id="cm-sr-age" name="age" type="number" min="16" max="65" placeholder="مثال: 24" />
+              </div>
+
+              <div class="cm-field" style="grid-column:1/-1">
+                <label for="cm-sr-notes">ملاحظات</label>
+                <textarea id="cm-sr-notes" name="notes" placeholder="اكتب أي تفاصيل مهمة عنك أو مناطق التغطية..."></textarea>
+              </div>
+            </div>
+
+            <div class="cm-submit">
+              <button class="cm-btn" type="submit">
+                <!-- send icon -->
+                <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3l5 9-5 9z"></path><path d="M7 12h9"></path></svg>
+                إرسال طلب مندوب مبيعات
+              </button>
+              <span class="cm-note">
+                <!-- shield check -->
+                <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                لا نطلب البريد الإلكتروني، فقط بياناتك الأساسية.
+              </span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="cm-panel" id="cm-promoter" role="tabpanel" aria-labelledby="cm-tab-promoter">
+          <form id="cm-form-promoter" novalidate>
+            <div class="cm-fieldset">
+              <div class="cm-field">
+                <label for="cm-sp-name">الاسم الكامل</label>
+                <input id="cm-sp-name" name="name" placeholder="مثال: فاطمة محمد" required />
+              </div>
+              <div class="cm-field">
+                <label for="cm-sp-phone">رقم الموبايل</label>
+                <input id="cm-sp-phone" name="phone" inputmode="tel" pattern="[0-9\\s+()-]{8,}" placeholder="07XXXXXXXX" required />
+                <span class="cm-hint">من فضلك أدخل رقمًا صالحًا</span>
+              </div>
+
+              <div class="cm-field">
+                <label for="cm-sp-experience">الخبرة في الترويج</label>
+                <select id="cm-sp-experience" name="experience" required>
+                  <option value="" selected disabled>اختَر</option>
+                  <option>بدون خبرة</option>
+                  <option>سنة - سنتين</option>
+                  <option>3 - 5 سنوات</option>
+                  <option>أكثر من 5 سنوات</option>
+                </select>
+              </div>
+
+              <div class="cm-field">
+                <label for="cm-sp-available">متاحة للعمل الميداني؟</label>
+                <select id="cm-sp-available" name="field_available" required>
+                  <option value="" selected disabled>اختَر</option>
+                  <option>نعم</option>
+                  <option>لا</option>
+                </select>
+              </div>
+
+              <div class="cm-field">
+                <label for="cm-sp-city">المدينة</label>
+                <input id="cm-sp-city" name="city" placeholder="مثال: بغداد" />
+              </div>
+              <div class="cm-field">
+                <label for="cm-sp-age">العمر (اختياري)</label>
+                <input id="cm-sp-age" name="age" type="number" min="16" max="65" placeholder="مثال: 22" />
+              </div>
+
+              <div class="cm-field" style="grid-column:1/-1">
+                <label for="cm-sp-notes">ملاحظات</label>
+                <textarea id="cm-sp-notes" name="notes" placeholder="اذكري أوقات التفرغ/المولات القريبة/مهارات التواصل..."></textarea>
+              </div>
+            </div>
+
+            <div class="cm-submit">
+              <button class="cm-btn" type="submit">
+                <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3l5 9-5 9z"></path><path d="M7 12h9"></path></svg>
+                إرسال طلب مروّجة مبيعات
+              </button>
+              <span class="cm-note">
+                <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                بدون بريد إلكتروني — بيانات أساسية فقط.
+              </span>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="cm-toast" class="cm-toast" role="status" aria-live="polite" aria-atomic="true">
+    <!-- check -->
+    <svg class="cm-icon cm-ok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"></path><path d="M9 12l2 2 4-4"></path></svg>
+    <div id="cm-toast-msg">تم الإرسال بنجاح</div>
+    <button id="cm-toast-close" class="cm-btn" style="padding:6px 10px;border-radius:10px;background:#fff;color:var(--cm-primary);box-shadow:none;border:1px solid #e5e7eb">
+      <!-- close -->
+      <svg class="cm-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+
+  <script>
+    (function(){
+      const root = document.getElementById('careers-module');
+      const tabs = root.querySelectorAll('.cm-pill[role="tab"]');
+      const panels = root.querySelectorAll('.cm-panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.setAttribute('aria-selected','false'));
+          tab.setAttribute('aria-selected','true');
+          panels.forEach(p => p.classList.remove('cm-active'));
+          root.querySelector('#'+tab.getAttribute('aria-controls')).classList.add('cm-active');
+        });
+      });
+
+      // Toast
+      const toast = root.querySelector('#cm-toast');
+      const toastMsg = root.querySelector('#cm-toast-msg');
+      const toastClose = root.querySelector('#cm-toast-close');
+      toastClose.addEventListener('click', () => toast.classList.remove('cm-show'));
+      function showToast(message, good=true){
+        toastMsg.textContent = message;
+        const icon = toast.querySelector('svg');
+        icon.className = good ? 'cm-icon cm-ok' : 'cm-icon cm-bad';
+        toast.classList.add('cm-show');
+        setTimeout(()=> toast.classList.remove('cm-show'), 4000);
+      }
+
+      function formToJSON(form){
+        const data = new FormData(form);
+        const obj = {};
+        for (const [k,v] of data.entries()) obj[k] = v;
+        obj.role = form.id === 'cm-form-sales' ? 'مندوب مبيعات' : 'مروّجة مبيعات';
+        obj.timestamp = new Date().toISOString();
+        return obj;
+      }
+
+      async function handleSubmit(e){
+        e.preventDefault();
+        const form = e.target;
+        if (!form.checkValidity()){
+          showToast('تحقق من الحقول المطلوبة', false);
+          return;
+        }
+        const payload = formToJSON(form);
+
+        // جاهز للربط مع Google Sheet لاحقًا (ضع رابطك هنا)
+        // const ENDPOINT = 'https://script.google.com/macros/s/XXXX/exec';
+        // try{
+        //   const res = await fetch(ENDPOINT, {method:'POST', body: JSON.stringify(payload)});
+        //   if(!res.ok) throw new Error('Network error');
+        //   showToast('تم إرسال طلبك بنجاح ✅');
+        //   form.reset();
+        // }catch(err){
+        //   console.error(err);
+        //   showToast('تعذر الإرسال، حاول لاحقًا', false);
+        // }
+
+        console.log('Preview payload:', payload);
+        showToast('تم حفظ البيانات محليًا (جاهز للربط بالكوكل شيت) ✅');
+        form.reset();
+      }
+
+      root.querySelector('#cm-form-sales').addEventListener('submit', handleSubmit);
+      root.querySelector('#cm-form-promoter').addEventListener('submit', handleSubmit);
+    })();
+  </script>
+</section>
+<!-- END: وظائف الشركة -->
